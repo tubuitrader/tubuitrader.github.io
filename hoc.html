@@ -104,10 +104,12 @@ dialog{border:1px solid var(--line);background:var(--s1);padding:12px;border-rad
 <section id="vaohoc" style="border-top:0"><div class="w">
   <h2>Khu vực <span class="g">học viên</span></h2>
   <div id="gate" class="card" style="max-width:460px;margin-top:24px">
-    <h3>Nhập mã học viên</h3><p>Mã do admin gửi sau khi bạn thanh toán thành công.</p>
+    <h3>Nhập mã học viên</h3><p>Bạn cần đăng ký khóa học hoặc đăng ký qua liên kết, rồi liên hệ admin để nhận mã vào học.</p>
     <input id="code" type="text" placeholder="Ví dụ: TB-XXXX-XXXX" autocomplete="off" aria-label="Mã học viên">
     <p class="err" id="err" role="alert"></p>
     <button class="btn p" id="go" type="button" style="width:100%">Vào học</button>
+    <p class="note" style="margin:16px 0 10px">Chưa có mã? <a href="index.html#thanhtoan" style="color:var(--g)">Đăng ký khóa học</a> hoặc <a href="index.html#free" style="color:var(--g)">đăng ký qua liên kết Exness</a>, sau đó nhắn admin để nhận mã.</p>
+    <a class="btn" href="https://zalo.me/0326100224" target="_blank" rel="noopener" style="width:100%;text-align:center">Liên hệ admin qua Zalo</a>
   </div>
   <div id="course" hidden class="card" style="margin-top:24px">
     <h3>Chương trình học TB Trader Academy</h3>
@@ -124,8 +126,7 @@ const $=i=>document.getElementById(i);
 const FREE=["TBF-2HFB-BA3F","TBF-35GG-T3T2","TBF-4LM7-3B9S","TBF-5ET8-CKEY","TBF-5WN4-T436","TBF-695S-U5QN","TBF-6E79-FCMA","TBF-6GZ2-63T2","TBF-6KPP-AVUH","TBF-6KUP-LVQ2","TBF-AHUY-P2YV","TBF-BR22-9SN4","TBF-D82K-ZFHM","TBF-E4SW-XSVE","TBF-EGMS-VH3D","TBF-FAF7-4ZQ7","TBF-J2PR-SB92","TBF-J2PT-A3ZP","TBF-K4RX-SHW6","TBF-K5L8-BXLU","TBF-M6T2-XM5P","TBF-R8BX-VRL9","TBF-TWTE-KQPH","TBF-U33T-MAPY","TBF-VN8L-EJB7","TBF-WPHF-4WHN","TBF-XPF4-YEQT","TBF-Y76N-PN2D","TBF-YZ2Q-S2YL","TBF-Z73R-4S3L"]; // mã học phần miễn phí (chỉ mở chương có data-free)
 const ok=v=>CODES.includes(v)||FREE.includes(v);
 function unlock(v){$('gate').hidden=true;$('course').hidden=false;if(!CODES.includes(v))document.querySelectorAll('#course .les:not([data-free])').forEach(r=>{const b=r.querySelector('a');if(b)b.outerHTML='<span class="note">Dành cho học viên trả phí</span>'})}
-try{const s=localStorage.getItem('tbcode');if(ok(s))unlock(s)}catch(e){}
-function check(){const v=$('code').value.trim();if(ok(v)){try{localStorage.setItem('tbcode',v)}catch(e){}unlock(v)}else $('err').textContent='Mã chưa đúng. Liên hệ admin để được cấp mã.'}
+function check(){const v=$('code').value.trim();if(ok(v)){unlock(v)}else $('err').textContent='Mã chưa đúng. Liên hệ admin để được cấp mã.'}
 $('go').onclick=check;
 $('code').onkeydown=e=>{if(e.key==='Enter')check()};
 </script>
