@@ -111,7 +111,7 @@ dialog{border:1px solid var(--line);background:var(--s1);padding:12px;border-rad
   </div>
   <div id="course" hidden class="card" style="margin-top:24px">
     <h3>Chương trình học TB Trader Academy</h3>
-    <div class="les"><div><b>Chương 1. Nền tảng giao dịch</b><p>[Mô tả ngắn]</p></div><a class="btn s" href="#">Xem bài</a></div>
+    <div class="les" data-free><div><b>Chương 1. Nền tảng giao dịch</b><p>[Mô tả ngắn]</p></div><a class="btn s" href="#">Xem bài</a></div>
     <div class="les"><div><b>Chương 2. Giao dịch chỉ số</b><p>[Mô tả ngắn]</p></div><a class="btn s" href="#">Xem bài</a></div>
     <div class="les"><div><b>Chương 3. Giao dịch hàng hóa</b><p>[Mô tả ngắn]</p></div><a class="btn s" href="#">Xem bài</a></div>
     <div class="les"><div><b>Chương 4. Quyền chọn</b><p>[Mô tả ngắn]</p></div><a class="btn s" href="#">Xem bài</a></div>
@@ -121,9 +121,11 @@ dialog{border:1px solid var(--line);background:var(--s1);padding:12px;border-rad
 <script>
 const CODES=["TB-1809","TB-28MJ-FAYP","TB-2EYF-RC8K","TB-2HSJ-WZR6","TB-4JLG-VHX6","TB-56EX-FKNN","TB-59PP-GVVT","TB-725V-WGPK","TB-7HVB-GFLZ","TB-9XBA-AFRJ","TB-BKGF-EKU9","TB-BQA4-QYJF","TB-BS42-DER5","TB-BYYX-5HCQ","TB-BZHZ-AS8E","TB-CMCT-NR48","TB-EESP-T6ZT","TB-F427-4NVH","TB-FG99-5TGL","TB-GD3H-ANP8","TB-GG8V-ZAPP","TB-H76R-ERHP","TB-J36G-2YFU","TB-J47F-34WV","TB-JVGM-GK2P","TB-JY9K-9ZP8","TB-K895-3J23","TB-MWXA-7ZAZ","TB-N9RL-XQZG","TB-ND99-XHE5","TB-NDBL-4S72","TB-NEFY-9WLT","TB-P7ZD-KTRC","TB-PQQM-BYZP","TB-R65N-YS3Z","TB-RHTZ-N6YU","TB-RPAG-PK59","TB-RRT8-7J8Z","TB-RV56-99MJ","TB-TXNT-TUHM","TB-U23D-X5KC","TB-UXK9-68NQ","TB-VME6-7B64","TB-W3LL-Z5NJ","TB-W74R-KMNC","TB-WT9Z-C7QV","TB-XHUQ-CEYP","TB-Y6T7-JRYP","TB-Z5A3-WQ6C","TB-Z6SY-3Q5P","TB-ZKFJ-HLA9"]; // admin thêm mã học viên vào đây
 const $=i=>document.getElementById(i);
-function unlock(){$('gate').hidden=true;$('course').hidden=false}
-try{if(CODES.includes(localStorage.getItem('tbcode')))unlock()}catch(e){}
-function check(){const v=$('code').value.trim();if(CODES.includes(v)){try{localStorage.setItem('tbcode',v)}catch(e){}unlock()}else $('err').textContent='Mã chưa đúng. Liên hệ admin để được cấp mã.'}
+const FREE=["TBF-2HFB-BA3F","TBF-35GG-T3T2","TBF-4LM7-3B9S","TBF-5ET8-CKEY","TBF-5WN4-T436","TBF-695S-U5QN","TBF-6E79-FCMA","TBF-6GZ2-63T2","TBF-6KPP-AVUH","TBF-6KUP-LVQ2","TBF-AHUY-P2YV","TBF-BR22-9SN4","TBF-D82K-ZFHM","TBF-E4SW-XSVE","TBF-EGMS-VH3D","TBF-FAF7-4ZQ7","TBF-J2PR-SB92","TBF-J2PT-A3ZP","TBF-K4RX-SHW6","TBF-K5L8-BXLU","TBF-M6T2-XM5P","TBF-R8BX-VRL9","TBF-TWTE-KQPH","TBF-U33T-MAPY","TBF-VN8L-EJB7","TBF-WPHF-4WHN","TBF-XPF4-YEQT","TBF-Y76N-PN2D","TBF-YZ2Q-S2YL","TBF-Z73R-4S3L"]; // mã học phần miễn phí (chỉ mở chương có data-free)
+const ok=v=>CODES.includes(v)||FREE.includes(v);
+function unlock(v){$('gate').hidden=true;$('course').hidden=false;if(!CODES.includes(v))document.querySelectorAll('#course .les:not([data-free])').forEach(r=>{const b=r.querySelector('a');if(b)b.outerHTML='<span class="note">Dành cho học viên trả phí</span>'})}
+try{const s=localStorage.getItem('tbcode');if(ok(s))unlock(s)}catch(e){}
+function check(){const v=$('code').value.trim();if(ok(v)){try{localStorage.setItem('tbcode',v)}catch(e){}unlock(v)}else $('err').textContent='Mã chưa đúng. Liên hệ admin để được cấp mã.'}
 $('go').onclick=check;
 $('code').onkeydown=e=>{if(e.key==='Enter')check()};
 </script>
