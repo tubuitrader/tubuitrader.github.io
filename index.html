@@ -166,8 +166,9 @@ dialog{border:1px solid var(--line);background:var(--s1);padding:12px;border-rad
 <section id="free"><div class="w">
   <h2>Học phần <span class="g">miễn phí</span></h2>
   <p>Muốn học thử trước khi đăng ký khóa trả phí? Bạn nhận học phần miễn phí khi mở tài khoản Exness mới qua liên kết giới thiệu của mình.</p>
+  <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:16px 20px"><span><span class="note">Mã giới thiệu (mã đối tác)</span><br><b id="ref" style="font-size:22px;letter-spacing:.04em">vzhv1qlbvl</b></span><button class="btn s" id="cpref" type="button">Sao chép mã</button></div>
   <div class="grid">
-    <div class="card"><h3>1. Đăng ký qua liên kết của mình</h3><p>Mở tài khoản Exness mới bằng nút bên dưới. Chỉ tính tài khoản mới đăng ký qua liên kết này.</p><a class="btn p" href="https://one.toexness.com/intl/vi/a/vzhv1qlbvl" target="_blank" rel="noopener sponsored" style="width:100%;text-align:center">Đăng ký tài khoản Exness</a></div>
+    <div class="card"><h3>1. Đăng ký qua liên kết của mình</h3><p>Mở tài khoản Exness mới bằng nút bên dưới. Nếu đăng ký trực tiếp trên trang của Exness, hãy nhập mã đối tác vzhv1qlbvl. Chỉ tính tài khoản mới đăng ký qua liên kết hoặc mã này.</p><a class="btn p" href="https://one.toexness.com/intl/vi/a/vzhv1qlbvl" target="_blank" rel="noopener sponsored" style="width:100%;text-align:center">Đăng ký tài khoản Exness</a></div>
     <div class="card"><h3>2. Gửi thông tin xác nhận</h3><p>Nhắn Zalo admin kèm email đăng ký (hoặc ID tài khoản) để mình đối chiếu.</p><a class="btn" href="https://zalo.me/0326100224" target="_blank" rel="noopener" style="width:100%;text-align:center">Nhắn Zalo admin</a></div>
     <div class="card"><h3>3. Nhận mã và học miễn phí</h3><p>Sau khi xác nhận, mình gửi mã học phần miễn phí để bạn vào học.</p><a class="btn" href="hoc.html" style="width:100%;text-align:center">Đi tới khu vực học</a></div>
   </div>
@@ -225,6 +226,7 @@ dialog{border:1px solid var(--line);background:var(--s1);padding:12px;border-rad
 </div></footer>
 <script>
 const $=i=>document.getElementById(i);
+$('cpref').onclick=async()=>{try{await navigator.clipboard.writeText($('ref').textContent);$('cpref').textContent='Đã sao chép'}catch(e){$('cpref').textContent='Hãy chép thủ công'}};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('stk').textContent);$('cp').textContent='Đã sao chép'}catch(e){$('cp').textContent='Hãy chép thủ công'}};
 </script>
 </body>
